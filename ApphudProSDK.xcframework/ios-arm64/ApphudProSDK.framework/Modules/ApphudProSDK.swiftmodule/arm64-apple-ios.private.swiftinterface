@@ -1,0 +1,336 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.3.2 effective-5.10 (swiftlang-6.3.2.1.108 clang-2100.1.1.101)
+// swift-module-flags: -target arm64-apple-ios15.0 -enable-objc-interop -enable-library-evolution -swift-version 5 -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name ApphudProSDK -module-alias Module___ApphudProSDK=ApphudProSDK -module-alias Module____StringProcessing=_StringProcessing -module-alias Module____SwiftConcurrencyShims=_SwiftConcurrencyShims -module-alias Module____Concurrency=_Concurrency -module-alias Module___UIKit=UIKit -module-alias Module___Combine=Combine -module-alias Module___AppsFlyerLib=AppsFlyerLib -module-alias Module___os=os -module-alias Module___Security=Security -module-alias Module___OSLog=OSLog -module-alias Module___SystemConfiguration=SystemConfiguration -module-alias Module___AdSupport=AdSupport -module-alias Module___AppTrackingTransparency=AppTrackingTransparency -module-alias Module___Network=Network -module-alias Module___WebKit=WebKit -module-alias Module___UserNotifications=UserNotifications -module-alias Module___SwiftUI=SwiftUI
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.3.2
+import Module___AdSupport
+import Module___AppTrackingTransparency
+import Module___AppsFlyerLib
+import Module___Combine
+import Foundation
+import Module___Network
+import Module___OSLog
+import Module___Security
+import Swift
+import Module___SwiftUI
+import Module___SystemConfiguration
+import Module___UIKit
+import Module___UserNotifications
+import Module___WebKit
+import Module____Concurrency
+import Module____StringProcessing
+import Module____SwiftConcurrencyShims
+import Module___os
+public protocol AnalyticsService {
+  func logEvent(name: Swift.String, properties: [Swift.String : Swift.AnyHashable], origin: Module___ApphudProSDK.RvnEventOrigin, priority: Module___ApphudProSDK.RvnEventPriority)
+  func setUserID(uid: Swift.String, createdAt: Foundation.Date?)
+  func setUserProperty(_ property: Module___ApphudProSDK.UserProperty)
+  func trackCharge(amount: Swift.Double, properties: [Swift.String : Swift.AnyHashable], origin: Module___ApphudProSDK.RvnEventOrigin, priority: Module___ApphudProSDK.RvnEventPriority)
+  func reset()
+  func setAnonymousIdentity(uid: Swift.String)
+  func assertIdentity(uid: Swift.String)
+}
+extension Module___ApphudProSDK.AnalyticsService {
+  public func reset()
+  public func setAnonymousIdentity(uid: Swift.String)
+  public func assertIdentity(uid: Swift.String)
+}
+public protocol RvnEvent {
+  var name: Swift.String { get }
+  var properties: [Swift.String : Swift.AnyHashable] { get }
+}
+extension Module___ApphudProSDK.RvnEvent {
+  public var properties: [Swift.String : Swift.AnyHashable] {
+    get
+  }
+}
+public protocol CriticalRvnEvent : Module___ApphudProSDK.RvnEvent {
+}
+public enum RvnEventOrigin {
+  case hostApp
+  case sdk
+  public static func == (a: Module___ApphudProSDK.RvnEventOrigin, b: Module___ApphudProSDK.RvnEventOrigin) -> Swift.Bool
+  public func hash(into hasher: inout Swift.Hasher)
+  public var hashValue: Swift.Int {
+    get
+  }
+}
+public enum RvnEventPriority {
+  case normal
+  case critical
+  public static func == (a: Module___ApphudProSDK.RvnEventPriority, b: Module___ApphudProSDK.RvnEventPriority) -> Swift.Bool
+  public func hash(into hasher: inout Swift.Hasher)
+  public var hashValue: Swift.Int {
+    get
+  }
+}
+public enum UserProperty {
+  @available(*, deprecated, message: "Use sessionNumber(Int) instead")
+  case sessionCount(Swift.String)
+  case sessionNumber(Swift.Int)
+  case deviceLanguage(Swift.String)
+  case uaStatus(Module___ApphudProSDK.UserProperty.OrganicStatus)
+  case uaFirstCampaignId(Swift.String)
+  case uaLatestCampaignId(Swift.String)
+  case afStatus(Swift.String)
+  case afMediaSource(Swift.String)
+  case afCampaign(Swift.String)
+  case linkCampaignId(Swift.String)
+  case linkSource(Swift.String)
+  case linkStatus(Module___ApphudProSDK.UserProperty.OrganicStatus)
+  case userScoreBucket(Swift.String)
+  case userScore(Swift.Double)
+  case userTypes(Swift.String)
+  case firstOpenDate(Swift.String)
+  case isReinstall(Swift.Bool)
+  case subscriptionStatus(Swift.Bool)
+  case subscriptionPlan(Swift.String?)
+  case sdkCapabilities([Swift.String])
+  case capabilitiesSchema(Swift.Int)
+  case custom(key: Swift.String, value: Swift.AnyHashable)
+  public enum OrganicStatus : Swift.String {
+    case organic
+    case nonOrganic
+    public init?(rawValue: Swift.String)
+    public typealias RawValue = Swift.String
+    public var rawValue: Swift.String {
+      get
+    }
+  }
+  public var key: Swift.String {
+    get
+  }
+  public var value: Swift.AnyHashable {
+    get
+  }
+}
+public enum IdentityVersion : Swift.CaseIterable, Swift.Sendable {
+  case v1
+  case v2
+  public static func == (a: Module___ApphudProSDK.IdentityVersion, b: Module___ApphudProSDK.IdentityVersion) -> Swift.Bool
+  public typealias AllCases = [Module___ApphudProSDK.IdentityVersion]
+  nonisolated public static var allCases: [Module___ApphudProSDK.IdentityVersion] {
+    get
+  }
+  public func hash(into hasher: inout Swift.Hasher)
+  public var hashValue: Swift.Int {
+    get
+  }
+}
+public enum ApphudProVersion {
+  public static let current: Swift.String
+}
+public struct AdmobConfiguration {
+  public let isEnabled: Swift.Bool
+  public let testDeviceIdentifiers: [Swift.String]?
+  public let applicationVolume: Swift.Float?
+  public init(isEnabled: Swift.Bool, testDeviceIdentifiers: [Swift.String]? = nil, applicationVolume: Swift.Float? = nil)
+}
+public struct AppLovinConfiguration {
+  public let sdkKey: Swift.String
+  public let testDeviceAdvertisingIdentifiers: [Swift.String]
+  public let isVerboseLoggingEnabled: Swift.Bool
+  public init(sdkKey: Swift.String, testDeviceAdvertisingIdentifiers: [Swift.String] = [], isVerboseLoggingEnabled: Swift.Bool = false)
+}
+public struct AppsFlyerConfiguration {
+  public let key: Swift.String
+  public let appId: Swift.String
+  public let isDebug: Swift.Bool
+  public let attUserAuthorizationTimeoutInterval: Foundation.TimeInterval?
+  public let appInviteOneLinkID: Swift.String?
+  public let oneLinkCustomDomains: [Swift.String]?
+  public init(key: Swift.String, appId: Swift.String, isDebug: Swift.Bool, attUserAuthorizationTimeoutInterval: Foundation.TimeInterval? = nil, appInviteOneLinkID: Swift.String? = nil, oneLinkCustomDomains: [Swift.String]? = nil)
+}
+public struct IronSourceConfiguration {
+  public let key: Swift.String
+  public let isDebug: Swift.Bool
+  public init(key: Swift.String, isDebug: Swift.Bool)
+}
+public struct MixpanelConfiguration {
+  public let token: Swift.String
+  public let flushInterval: Swift.Double
+  public let isLoggingEnabled: Swift.Bool
+  public init(token: Swift.String, flushInterval: Swift.Double = 120.0, isLoggingEnabled: Swift.Bool = true)
+}
+public struct RudderstackConfiguration {
+  public enum LogLevel : Swift.Int32 {
+    case verbose
+    case debug
+    case info
+    case warning
+    case error
+    case none
+    public init?(rawValue: Swift.Int32)
+    public typealias RawValue = Swift.Int32
+    public var rawValue: Swift.Int32 {
+      get
+    }
+  }
+  public let key: Swift.String
+  public let dataplaneURL: Swift.String
+  public let logLevel: Module___ApphudProSDK.RudderstackConfiguration.LogLevel
+  public init(key: Swift.String, dataplaneURL: Swift.String, logLevel: Module___ApphudProSDK.RudderstackConfiguration.LogLevel = .none)
+}
+public struct RepeatingOffersContainer {
+  public let view: Module___UIKit.UIView
+  public let height: CoreFoundation.CGFloat
+  public let index: Swift.Int
+  public let id: Swift.String
+  public init(view: Module___UIKit.UIView, height: CoreFoundation.CGFloat, index: Swift.Int)
+}
+public struct StaticOfferContainer {
+  public let view: Module___UIKit.UIView
+  public let height: CoreFoundation.CGFloat
+  public init(view: Module___UIKit.UIView, height: CoreFoundation.CGFloat)
+}
+extension Module___ApphudProSDK.ApphudPro {
+  public enum AnalyticsConsent {
+    case pending
+    case granted
+    case denied
+    public static func == (a: Module___ApphudProSDK.ApphudPro.AnalyticsConsent, b: Module___ApphudProSDK.ApphudPro.AnalyticsConsent) -> Swift.Bool
+    public func hash(into hasher: inout Swift.Hasher)
+    public var hashValue: Swift.Int {
+      get
+    }
+  }
+  public static func optInAnalytics()
+  public static func optOutAnalytics()
+  public static var analyticsConsent: Module___ApphudProSDK.ApphudPro.AnalyticsConsent {
+    get
+  }
+}
+extension Module___ApphudProSDK.ApphudPro {
+  public static func requestTrackingAuthorization(completion: ((Module___AppTrackingTransparency.ATTrackingManager.AuthorizationStatus) -> Swift.Void)? = nil)
+}
+extension Module___ApphudProSDK.ApphudPro {
+  final public class Builder {
+    public init()
+    @available(*, deprecated, message: "launchOptions is nil in apps that adopt the UIScene lifecycle (required when building with the iOS 27 SDK). Call ApphudPro.scene(_:willConnectTo:options:) from your scene delegate instead.")
+    @discardableResult
+    final public func setLaunchOptions(_ launchOptions: [Module___UIKit.UIApplication.LaunchOptionsKey : Any]?) -> Module___ApphudProSDK.ApphudPro.Builder
+    @discardableResult
+    final public func setRudderstack(_ configuration: Module___ApphudProSDK.RudderstackConfiguration) -> Module___ApphudProSDK.ApphudPro.Builder
+    @discardableResult
+    final public func setAppsFlyer(_ configuration: Module___ApphudProSDK.AppsFlyerConfiguration) -> Module___ApphudProSDK.ApphudPro.Builder
+    @discardableResult
+    final public func setAdmob(_ configuration: Module___ApphudProSDK.AdmobConfiguration) -> Module___ApphudProSDK.ApphudPro.Builder
+    @discardableResult
+    final public func setIronSource(_ configuration: Module___ApphudProSDK.IronSourceConfiguration) -> Module___ApphudProSDK.ApphudPro.Builder
+    @discardableResult
+    final public func setApplovin(_ configuration: Module___ApphudProSDK.AppLovinConfiguration) -> Module___ApphudProSDK.ApphudPro.Builder
+    @discardableResult
+    final public func setMixpanel(_ configuration: Module___ApphudProSDK.MixpanelConfiguration) -> Module___ApphudProSDK.ApphudPro.Builder
+    @discardableResult
+    final public func setUserId(_ userId: Swift.String, createdAt: Foundation.Date? = nil) -> Module___ApphudProSDK.ApphudPro.Builder
+    @discardableResult
+    final public func setApiKey(_ key: Swift.String, identityVersion: Module___ApphudProSDK.IdentityVersion? = nil) -> Module___ApphudProSDK.ApphudPro.Builder
+    @discardableResult
+    final public func setMetaAnalyticsEnabled(_ enabled: Swift.Bool) -> Module___ApphudProSDK.ApphudPro.Builder
+    @discardableResult
+    final public func setLocale(_ locale: Foundation.Locale) -> Module___ApphudProSDK.ApphudPro.Builder
+    @discardableResult
+    final public func setNotificationInterceptionEnabled(_ enabled: Swift.Bool) -> Module___ApphudProSDK.ApphudPro.Builder
+    @discardableResult
+    final public func setAllowUnmappedScreens(_ allow: Swift.Bool) -> Module___ApphudProSDK.ApphudPro.Builder
+    @discardableResult
+    final public func setLoggingEnabled(_ enabled: Swift.Bool) -> Module___ApphudProSDK.ApphudPro.Builder
+    final public func build()
+    @objc deinit
+  }
+}
+extension Module___ApphudProSDK.ApphudPro {
+  public static func scene(_ scene: Module___UIKit.UIScene, willConnectTo session: Module___UIKit.UISceneSession, options connectionOptions: Module___UIKit.UIScene.ConnectionOptions)
+  public static func scene(_ scene: Module___UIKit.UIScene, openURLContexts URLContexts: Swift.Set<Module___UIKit.UIOpenURLContext>)
+}
+public struct StoreReviewContext {
+  public let triggerEvent: Swift.String
+  public let properties: [Swift.String : Swift.AnyHashable]
+}
+extension Module___ApphudProSDK.ApphudPro {
+  public static var onPresentReview: ((Module___ApphudProSDK.StoreReviewContext) -> Swift.Void)?
+  public static func presentStoreReview()
+}
+extension Module___ApphudProSDK.ApphudPro {
+  public static func rootController() -> Module___UIKit.UIViewController?
+}
+public enum ApphudPro {
+  public enum ConfigFlowResult {
+    case completed
+    case fellBack
+    case timedOut
+    case failed
+    public static func == (a: Module___ApphudProSDK.ApphudPro.ConfigFlowResult, b: Module___ApphudProSDK.ApphudPro.ConfigFlowResult) -> Swift.Bool
+    public func hash(into hasher: inout Swift.Hasher)
+    public var hashValue: Swift.Int {
+      get
+    }
+  }
+  public static var didFinishInitialization: (() -> Swift.Void)?
+  public static var onConfigFinished: ((Module___ApphudProSDK.ApphudPro.ConfigFlowResult) -> Swift.Void)?
+  public static var didResolveDeepLink: ((Module___AppsFlyerLib.DeepLinkResult) -> Swift.Void)? {
+    get
+    set
+  }
+  public static var onConversionDataSuccess: (([Swift.AnyHashable : Any]) -> Swift.Void)? {
+    get
+    set
+  }
+  public static func reloadConfig(completion: (() -> Swift.Void)? = nil)
+  public static func reloadConfig(completion: @escaping (_ answered: Swift.Bool) -> Swift.Void)
+  public static func forceNewSession()
+  public static var onlinkOpenedHandler: ((Swift.String) -> Swift.Void)? {
+    get
+    set
+  }
+  public static func getAppUserId() -> Swift.String?
+  @discardableResult
+  public static func logoutUser() -> Swift.Bool
+  public static func screenView(name: Swift.String, properties: [Swift.String : Swift.AnyHashable] = [:])
+  public static func logEvent(name: Swift.String, properties: [Swift.String : Swift.AnyHashable] = [:])
+  public static func logEvent(_ event: any Module___ApphudProSDK.RvnEvent)
+  public static func setUserID(uid: Swift.String, createdAt: Foundation.Date? = nil)
+  public static func setUserProperty(key: Swift.String, value: Swift.AnyHashable)
+  public static func setUserProperty(key: Swift.String, value: Foundation.Date)
+  public static func getUserProperty(key: Swift.String) -> Any?
+  public static func trackCharge(amount: Swift.Double, properties: [Swift.String : Swift.AnyHashable])
+  public static func loadStaticOffer(for placementId: Swift.String, viewController: Module___UIKit.UIViewController?, onOfferLoaded: @escaping (Module___ApphudProSDK.StaticOfferContainer) -> Swift.Void, onError: ((any Swift.Error) -> Swift.Void)? = nil, onOfferImpression: (() -> Swift.Void)? = nil, onOfferClick: (() -> Swift.Void)? = nil)
+  public static func loadRepeatingOffers(for placementId: Swift.String, contentItemCount: Swift.Int, viewController: Module___UIKit.UIViewController?, onOffersLoaded: @escaping ([Module___ApphudProSDK.RepeatingOffersContainer]) -> Swift.Void, onError: ((any Swift.Error) -> Swift.Void)? = nil, onOfferImpression: (() -> Swift.Void)? = nil, onOfferClick: (() -> Swift.Void)? = nil)
+  public static func loadNextRepeatingOffers(for placementId: Swift.String, contentItemCount: Swift.Int, viewController: Module___UIKit.UIViewController?, onOffersLoaded: @escaping ([Module___ApphudProSDK.RepeatingOffersContainer]) -> Swift.Void, onError: ((any Swift.Error) -> Swift.Void)? = nil, onOfferImpression: (() -> Swift.Void)? = nil, onOfferClick: (() -> Swift.Void)? = nil)
+  public static func loadFullscreenRepeatingOffer(for placementId: Swift.String, viewController: Module___UIKit.UIViewController?, onOfferLoaded: @escaping (Module___ApphudProSDK.RepeatingOffersContainer?) -> Swift.Void, onError: ((any Swift.Error) -> Swift.Void)? = nil, onOfferImpression: (() -> Swift.Void)? = nil, onOfferClick: (() -> Swift.Void)? = nil)
+  public static func handleDeepLink(url: Foundation.URL)
+  public static func handleUniversalLink(userActivity: Foundation.NSUserActivity)
+  @available(*, deprecated, message: "UIKit doesn't call application(_:open:options:) in apps that adopt the UIScene lifecycle (required when building with the iOS 27 SDK). Call ApphudPro.scene(_:openURLContexts:) from your scene delegate instead.")
+  @discardableResult
+  public static func application(_ app: Module___UIKit.UIApplication, open url: Foundation.URL, options: [Module___UIKit.UIApplication.OpenURLOptionsKey : Any] = [:]) -> Swift.Bool
+}
+public struct ApphudProConfiguration {
+  public let bundle: Foundation.Bundle
+  public let rudderstackConfiguration: Module___ApphudProSDK.RudderstackConfiguration?
+  public let appsflyerConfiguration: Module___ApphudProSDK.AppsFlyerConfiguration?
+  public let applovinConfiguration: Module___ApphudProSDK.AppLovinConfiguration?
+  public let mixpanelConfiguration: Module___ApphudProSDK.MixpanelConfiguration?
+  public let ironSourceConfiguration: Module___ApphudProSDK.IronSourceConfiguration?
+  public let admobConfiguration: Module___ApphudProSDK.AdmobConfiguration
+  public let apiKey: Swift.String?
+  public let identityVersion: Module___ApphudProSDK.IdentityVersion
+  public let isMetaAnalyticsEnabled: Swift.Bool
+  public let locale: Foundation.Locale?
+  public let isNotificationInterceptionEnabled: Swift.Bool
+  public let allowUnmappedScreens: Swift.Bool
+}
+extension Module___ApphudProSDK.RvnEventOrigin : Swift.Equatable {}
+extension Module___ApphudProSDK.RvnEventOrigin : Swift.Hashable {}
+extension Module___ApphudProSDK.RvnEventPriority : Swift.Equatable {}
+extension Module___ApphudProSDK.RvnEventPriority : Swift.Hashable {}
+extension Module___ApphudProSDK.UserProperty.OrganicStatus : Swift.Equatable {}
+extension Module___ApphudProSDK.UserProperty.OrganicStatus : Swift.Hashable {}
+extension Module___ApphudProSDK.UserProperty.OrganicStatus : Swift.RawRepresentable {}
+extension Module___ApphudProSDK.IdentityVersion : Swift.Equatable {}
+extension Module___ApphudProSDK.IdentityVersion : Swift.Hashable {}
+extension Module___ApphudProSDK.RudderstackConfiguration.LogLevel : Swift.Equatable {}
+extension Module___ApphudProSDK.RudderstackConfiguration.LogLevel : Swift.Hashable {}
+extension Module___ApphudProSDK.RudderstackConfiguration.LogLevel : Swift.RawRepresentable {}
+extension Module___ApphudProSDK.ApphudPro.AnalyticsConsent : Swift.Equatable {}
+extension Module___ApphudProSDK.ApphudPro.AnalyticsConsent : Swift.Hashable {}
+extension Module___ApphudProSDK.ApphudPro.ConfigFlowResult : Swift.Equatable {}
+extension Module___ApphudProSDK.ApphudPro.ConfigFlowResult : Swift.Hashable {}
