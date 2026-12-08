@@ -30,7 +30,7 @@ Other Linker Flags**.
 In `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/apphud/apphud-pro-ios-sdk", exact: "3.13.6")
+.package(url: "https://github.com/apphud/apphud-pro-ios-sdk", exact: "3.14.0")
 ```
 
 with `.product(name: "ApphudProSDK", package: "apphud-pro-ios-sdk")` in your target's dependencies.
